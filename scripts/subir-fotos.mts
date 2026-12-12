@@ -1,14 +1,15 @@
 // Sube a Supabase Storage las fotos que la base todavía tiene en /media/... (disco local)
 // y cambia sus URL por la pública del bucket "media". Se puede correr varias veces.
-// Necesita DATABASE_URL, SUPABASE_URL y SUPABASE_SECRET_KEY en .env.local.
+// Necesita SUPABASE_DATABASE_URL (o DATABASE_URL), SUPABASE_URL y SUPABASE_SECRET_KEY en .env.local.
 // Uso: npm run db:subir-fotos
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import postgres from "postgres";
 
-const { DATABASE_URL, SUPABASE_URL, SUPABASE_SECRET_KEY } = process.env;
+const { SUPABASE_URL, SUPABASE_SECRET_KEY } = process.env;
+const DATABASE_URL = process.env.SUPABASE_DATABASE_URL || process.env.DATABASE_URL;
 if (!DATABASE_URL || !SUPABASE_URL || !SUPABASE_SECRET_KEY) {
-  console.error("Faltan DATABASE_URL, SUPABASE_URL o SUPABASE_SECRET_KEY en .env.local");
+  console.error("Faltan SUPABASE_DATABASE_URL, SUPABASE_URL o SUPABASE_SECRET_KEY en .env.local");
   process.exit(1);
 }
 
