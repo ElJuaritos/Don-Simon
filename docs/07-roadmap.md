@@ -47,7 +47,7 @@ Las fechas se definen cuando estén resueltas las [decisiones pendientes](08-dec
 - [ ] Inicializar Next.js + TypeScript + Tailwind con los tokens de marca
 - [x] Proyecto Supabase y esquema de base de datos con migraciones, RLS y datos de ejemplo (2026-09-30)
 - [ ] Datos de prueba (seed) con 3–4 productos
-- [ ] Despliegue en Cloudflare Workers (OpenNext)
+- [x] Despliegue en Cloudflare Workers (OpenNext): sitio de prueba en workers.dev ([10](10-publicar-en-cloudflare.md))
 - [ ] Layout global: header, footer, barra de anuncios, fuentes
 
 ## Fase 3 · Catálogo + admin de productos

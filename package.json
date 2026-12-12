@@ -9,12 +9,16 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "db:generar": "drizzle-kit generate",
-    "db:migrar": "tsx scripts/migrar.mts",
+    "db:migrar": "tsx --env-file-if-exists=.env.local scripts/migrar.mts",
     "db:fotos": "tsx scripts/cargar-fotos.mts",
     "db:subir-fotos": "tsx --env-file=.env.local scripts/subir-fotos.mts",
+    "db:copiar-a-supabase": "tsx --env-file=.env.local scripts/copiar-a-supabase.mts",
     "db:reiniciar": "node -e \"require('fs').rmSync('.data/pglite',{recursive:true,force:true})\"",
     "cp:generar": "tsx scripts/generar-cp.mts",
-    "db:resenas-ejemplo": "tsx scripts/resenas-ejemplo.mts"
+    "db:resenas-ejemplo": "tsx scripts/resenas-ejemplo.mts",
+    "cf:build": "DEPLOY_TARGET=cloudflare opennextjs-cloudflare build",
+    "cf:preview": "npm run cf:build && opennextjs-cloudflare preview",
+    "cf:deploy": "npm run cf:build && opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.5.8",

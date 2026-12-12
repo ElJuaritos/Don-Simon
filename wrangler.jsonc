@@ -1,9 +1,14 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
+  // Sitio de prueba: queda en https://varen.<tu-subdominio>.workers.dev
+  // Pasos para publicarlo: docs/10-publicar-en-cloudflare.md
   "main": ".open-next/worker.js",
-  "name": "don-simon",
+  "name": "varen",
   "compatibility_date": "2026-09-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // Las variables y secretos (DATABASE_URL, STRIPE_SECRET_KEY, etc.) se capturan en el
+  // panel de Cloudflare, nunca aquí. keep_vars evita que un deploy borre las de texto.
+  "keep_vars": true,
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
@@ -11,10 +16,13 @@
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",
-      "service": "don-simon"
+      "service": "varen"
     }
   ],
   "images": {
     "binding": "IMAGES"
+  },
+  "observability": {
+    "enabled": true
   }
 }
