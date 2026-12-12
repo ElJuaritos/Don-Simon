@@ -43,6 +43,7 @@ Puedes repetirlo cada vez que quieras que el sitio publicado vuelva a quedar igu
    - **Build command**: `npm run cf:build`
    - **Deploy command**: `npx wrangler deploy`
    - **Production branch**: `rediseno-mockups` (o `main` cuando se junte todo ahí).
+   Si no te pide la rama, al terminar ve a **Settings → Build → Production branch** y cámbiala; si no, Cloudflare compila `main` y falla con `Missing script: "cf:build"`. El cambio de rama no recompila solo: hace falta subir un commit a esa rama.
 4. Pulsa **Deploy**. Al terminar verás la dirección `https://varen.<tu-subdominio>.workers.dev`. Todavía no va a cargar bien: faltan las variables del paso 3.
 
 ## 3. Variables y secretos
