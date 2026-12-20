@@ -78,7 +78,11 @@ Al guardar las variables Cloudflare publica una versión nueva. Si no, en **Depl
 - Entra a `/admin` con `ADMIN_PASSWORD` y sube una foto (debe quedar en Supabase Storage).
 - Haz una compra con la tarjeta de prueba `4242 4242 4242 4242` y confirma en el admin que el pedido pasó a **pagado**.
 
-Si algo falla: en el Worker, **Observability → Logs** muestra los errores.
+Si algo falla:
+
+- Abre `https://varen.<tu-subdominio>.workers.dev/api/estado`. Dice qué variables faltan o están mal (nunca muestra sus valores), si la base de Supabase responde y si ya tiene las tablas. Si la conexión falla, trae el mensaje de Postgres (por ejemplo, contraseña incorrecta o `Tenant or user not found` si la cadena no es la del *Transaction pooler*).
+- Si falta una variable, el sitio muestra cuál en lugar de la tienda.
+- En el Worker, **Observability → Logs** muestra los errores; haz clic en una fila para ver el mensaje completo.
 
 ## Probar el build de Cloudflare en local
 
