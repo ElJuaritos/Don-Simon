@@ -22,6 +22,12 @@
   "images": {
     "binding": "IMAGES"
   },
+  // Vistas previas de cada PR (wrangler preview): no admiten la referencia a sí mismo
+  "previews": {
+    "images": {
+      "binding": "IMAGES"
+    }
+  },
   "observability": {
     "enabled": true
   }
