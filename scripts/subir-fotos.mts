@@ -22,7 +22,12 @@ const COLUMNAS = [
   ["imagenes", "url"],
   ["bloques", "imagen_url"],
   ["categorias", "imagen_url"],
+  ["categorias", "imagen_hombre_url"],
+  ["categorias", "imagen_mujer_url"],
   ["hormas", "imagen_url"],
+  ["lookbook_fotos", "imagen_url"],
+  ["notas", "imagen_url"],
+  ["pieles", "imagen_url"],
 ] as const;
 
 const sql = postgres(DATABASE_URL, { max: 1, prepare: false });
